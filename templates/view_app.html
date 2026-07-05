@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <title>Document</title>
+</head>
+<body>
+    <div class="d-flex justify-content-center mt-5">
+    <div class="card shadow" style="width: 40%;">
+          <div class="card-body px-5 py-5">
+            <center><h1>Student application</h1></center><br>
+            <div class="mb-3 mt-4">
+            Name:{{application.user.name}}
+            </div>
+            <div class="mb-3">
+            Department:{{application.user.profile.branch}}
+            </div>
+            <div class="mb-3">
+            Drive:{{application.drive.dr_name}}
+            </div>
+            <div class="mb-3">
+            Job Role:{{application.drive.title}}
+            </div>
+            <div class="mb-3">
+                <a href="{{ url_for('static', filename='uploads/'+application.user.profile.resume) }}" class="btn btn-light" target="_blank">
+                    View Resume
+                </a>
+                <button type="button" class="btn btn-secondary"><a href="{{url_for('admin')}}" class="nav-link">Go Back</a></button>
+            </div>
+          </div>
+    </div>
+</body>
+</html>

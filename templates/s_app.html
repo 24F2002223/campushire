@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <title>Document</title>
+</head>
+<body>
+    <div class="d-flex justify-content-center mt-5">
+    <div class="card shadow" style="width: 40%;">
+          <div class="card-body px-5 py-5">
+            <center><h1><u>Student application</u></h1></center><br>
+            <div class="ps-4">
+            <div class="mb-3 mt-2">
+            Name:{{application.user.name}}
+            </div>
+            <div class="mb-3">
+            Department:{{application.user.profile.branch}}
+            </div>
+            <div class="mb-3">
+            Drive:{{application.drive.dr_name}}
+            </div>
+            <div class="mb-3">
+            Job Role:{{application.drive.title}}
+            </div>
+            <div class="mb-3">
+                <a href="{{ url_for('static', filename='uploads/'+application.user.profile.resume) }}" class="btn btn-success" target="_blank">
+                    View Resume
+                </a>
+            </div>
+                <div class="d-flex align-items-center mt-3">
+                    <form method="post" class="d-flex align-items-center me-3">
+                    <label class="me-2">Update:</label>
+                        <select id="cars" name="status" class="me-2">
+                            <option value="shortlisted">Shortlist</option>
+                            <option value="waiting">Waiting</option>
+                            <option value="rejected">Reject</option>
+                        </select>
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                    </form>
+
+                <a href="{{url_for('update_app',dr_id=application.drive.dr_id)}}" class="btn btn-secondary">Go Back</a>
+            </div>
+          </div>
+        </div>
+    </div>
+</body>
+</html>

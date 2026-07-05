@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <title>Document</title>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary ps-5">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold text-white" href="#"><h1>Final Candidates</h1></a>
+  </div>
+</nav>
+
+<div class="container mt-4">
+  <h4 class="fs-5">Job Title: {{ drive.title }}</h4>
+
+  <h5 class="mb-3">Shortlisted candidates</h5>
+
+  <div class="border p-3">
+    <div class="d-flex fw-bold border-bottom pb-2 mb-2">
+      <div class="w-25">UID</div>
+      <div class="w-50">Student Name</div>
+      <div class="w-25">Department</div>
+    </div>
+
+    {% for sel in selected %}
+    <div class="d-flex align-items-center border p-2 mb-2">
+      <div class="w-25">{{ sel.user.id }}</div>
+      <div class="w-50">{{ sel.user.name }}</div>
+      <div class="w-25">{{sel.user.profile.branch}}</div>
+    </div>
+    {% endfor %}
+  </div>
+  <h5 class="mb-3">Waiting candidates</h5>
+
+  <div class="border p-3">
+    <div class="d-flex fw-bold border-bottom pb-2 mb-2">
+      <div class="w-25">UID</div>
+      <div class="w-50">Student Name</div>
+      <div class="w-25">Department</div>
+    </div>
+
+    {% for wait in waiting %}
+    <div class="d-flex align-items-center border p-2 mb-2">
+      <div class="w-25">{{ wait.user.id }}</div>
+      <div class="w-50">{{ wait.user.name }}</div>
+      <div class="w-25">{{wait.user.profile.branch}}</div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+</body>
+</html>

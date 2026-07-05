@@ -1,0 +1,4 @@
+.acc-bg {
+    background: url("bg.jpg") no-repeat center center/cover;
+    min-height: 100vh;
+}

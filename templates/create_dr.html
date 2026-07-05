@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <title>registration</title>
+</head>
+<body>
+    <div class="d-flex justify-content-center mt-5">
+    <div class="card shadow" style="width: 40%;">
+          <div class="card-body px-5 py-5">
+    <center><h1>CREATE DRIVE</h1></center>
+    <form method="post">
+        <div class="mb-3 mt-4">
+    <label for="exampleInputName1" class="form-label">Drive Name</label>
+    <input type="text" class="form-control" id="exampleInputName1" name="name" required></div>
+  <div class="mb-3">
+    <label for="exampleInput" class="form-label">JOB Title</label>
+    <input type="text" class="form-control" id="exampleInputtitle1" name="title" required></div>
+  <div class="form-floating">JOB description
+  <textarea class="form-control" placeholder="Leave a comment here" id="floatingTextarea2" style="height: 100px" name="des" required></textarea>
+  </div>
+  <div class="mb-3">
+    <label for="exampleInput" class="form-label">Minimum CGPA</label>
+    <input type="number" step="0.1" class="form-control" id="exampleInputcgpa1" name="min_cgpa" required>
+  </div>
+  <div class="mb-3">
+    <label for="exampleInput" class="form-label">Deadline</label>
+    <input type="date" class="form-control" id="exampleInputdeadline1" name="deadline" required>
+  </div>
+  <center>
+  <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+</center>
+    </div>
+</div></div>
+</body>
+</html>

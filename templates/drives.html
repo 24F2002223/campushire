@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <title>Drives</title>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary px-4">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold text-white" href="#"><h1>Organisation: {{company.c_name}}</h1></a>
+  </div>
+</nav>
+
+<div class="container mt-4">
+  <p><span class="fw-bold "><h3>Overview:</h3></span> {{ company.profile.overview }}</p>
+
+  <h3 class="mt-4 mb-3">Drives</h3>
+
+  <div class="border p-3">
+    <div class="d-flex fw-bold border-bottom pb-2 mb-2">
+      <div class="w-25">Sl. No.</div>
+      <div class="w-50">Drive Name</div>
+      <div class="w-25">Action</div>
+    </div>
+
+    {% for drive in drives %}
+    <div class="d-flex align-items-center border p-2 mb-2">
+      <div class="w-25">{{ loop.index }}</div>
+      <div class="w-50">{{ drive.dr_name }}</div>
+      <div class="w-25">
+        {% if user.profile is none %}
+        <a href="{{ url_for('apply', uid=id, dr_id=drive.dr_id) }}" class="btn btn-primary btn-sm">Apply</a>
+        {% elif(drive.min_cgpa)|float >user.profile.cgpa %}
+        <div class=container title="Not eligible">
+        <button type="button" class="btn btn-secondary btn-sm" disabled>Apply</button>
+        </div>
+        {% else %}
+        <a href="{{ url_for('apply', uid=id, dr_id=drive.dr_id) }}" class="btn btn-primary btn-sm">Apply</a>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  <a href="{{url_for('Sdashboard') }}" class="btn btn-primary mt-3">Back to Dashboard</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <title>Document</title>
+</head>
+<body>
+    <div class="d-flex align-items-center justify-content-between flex-wrap px-3 py-2 mb-3 border-bottom">
+    <div>
+        <h1 class="mb-0">Welcome {{userdetails.name}}</h1>
+
+        {% if not userdetails.profile %}
+            <small class="text-danger">Please create your profile to apply for drives</small>
+        {% endif %}
+    </div>
+    <div class="d-flex align-items-center gap-2">
+        {% if not userdetails.profile %}
+            <a href="{{ url_for('update_profile') }}" class="btn btn-warning btn-sm">
+                Create Profile
+            </a>
+        {% else %}
+            <a href="{{ url_for('update_profile') }}" class="btn btn-secondary btn-sm">
+                Update Profile
+            </a>
+        {% endif %}
+        <a href="{{ url_for('history', id=userdetails.id) }}" class="btn btn-primary btn-sm">
+            History
+        </a>
+        <a href="{{ url_for('logout') }}" class="btn btn-danger btn-sm">
+            Logout
+        </a>
+    </div>
+</div>
+    <br>
+<div class="container mt-4">
+
+    <h4>Organizations</h4>
+
+    <div class="border p-3">
+
+        {% for company in companies %}
+        <div class="d-flex justify-content-between align-items-center border p-2 mb-2">
+            <div>{{company.c_name}}</div>
+            <a href="{{url_for('drives',id=userdetails.id,c_id=company.c_id)}}" 
+               class="btn btn-outline-primary btn-sm">
+                view details
+            </a>
+        </div>
+        {% endfor %}
+
+    </div>
+
+    <br>
+
+    <h4>Applied Drives</h4>
+
+    <div class="border p-3">
+
+        <div class="d-flex fw-semibold border-bottom pb-2 mb-2">
+            <div class="w-25">Sr No.</div>
+            <div class="w-25">Drive Name</div>
+            <div class="w-25">Company</div>
+            <div class="w-25">Role</div>
+        </div>
+
+        {% for app in applications %}
+        {% if app.status=='applied' %}
+        <div class="d-flex align-items-center border p-2 mb-2">
+            <div class="w-25">{{loop.index}}</div>
+            <div class="w-25">{{app.drive.dr_name}}</div>
+            <div class="w-25">{{app.drive.company.c_name}}</div>
+            <div class="w-25">{{app.drive.title}}</div>
+        </div>
+        {% endif %}
+        {% endfor %}
+
+    </div>
+
+</div>
+</body>
+</html>

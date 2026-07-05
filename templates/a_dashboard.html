@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <title>Document</title>
+</head>
+<body>
+    <div class="container mt-4">
+
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Welcome Admin</h1>
+    <a href="{{url_for('logout')}}" class="btn btn-secondary">Logout</a>
+  </div>
+
+  <div class="d-flex justify-content-center mb-4">
+    <form action="/searchresult" method="post" class="d-flex" style="width: 50%;">
+      <input type="text" class="form-control me-2" placeholder="Search by company or student name" name="query">
+      <button class="btn btn-primary" type="submit">Search</button>
+    </form>
+  </div>
+
+  <ul class="nav nav-tabs mb-4" id="adminTabs" role="tablist">
+    <li class="nav-item" role="presentation">
+      <button class="nav-link active" id="main-tab" data-bs-toggle="tab" data-bs-target="#main" type="button">Main</button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="companies-tab" data-bs-toggle="tab" data-bs-target="#companies" type="button">Companies</button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="students-tab" data-bs-toggle="tab" data-bs-target="#students" type="button">Students</button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="applications-tab" data-bs-toggle="tab" data-bs-target="#applications" type="button">Applications</button>
+    </li>
+  </ul>
+
+  <div class="tab-content">
+
+    <div class="tab-pane fade show active" id="main">
+      <div class="d-flex justify-content-around mb-4 flex-wrap">
+        <img src="data:image/png;base64,{{ pie_chart }}" style="max-width:45%;">
+        <img src="data:image/png;base64,{{ bar_chart }}" style="max-width:45%;">
+      </div>
+
+      <h5 class="mb-3">Ongoing Drives</h5>
+      <div class="border p-3 mb-4">
+        <div class="d-flex fw-bold border-bottom pb-2 mb-2">
+          <div class="w-25 flex-shrink-0">SL No.</div>
+          <div class="w-25 flex-shrink-0">Company</div>
+          <div class="w-25 flex-shrink-0">Drive</div>
+          <div class="w-25 flex-shrink-0">Actions</div>
+        </div>
+        {% for drive in alldrives %}
+        <div class="d-flex align-items-center border p-2 mb-2">
+          <div class="w-25 flex-shrink-0">{{ loop.index }}</div>
+          <div class="w-25 flex-shrink-0">{{ drive.company.c_name }}</div>
+          <div class="w-25 flex-shrink-0">{{ drive.dr_name }}</div>
+          <div class="w-25 flex-shrink-0 d-flex gap-2">
+            <a href="{{ url_for('view_drive', dr_id=drive.dr_id) }}" class="btn btn-primary btn-sm">View</a>
+            <form method="post" class="m-0">
+              <input type="hidden" name="drive_id" value="{{ drive.dr_id }}">
+              <button type="submit" class="btn btn-secondary btn-sm">Mark Complete</button>
+            </form>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      <h5 class="mb-3">Company Applications</h5>
+      <div class="border p-3 mb-4">
+        <div class="d-flex fw-bold border-bottom pb-2 mb-2">
+          <div class="w-25 flex-shrink-0">SL No.</div>
+          <div class="w-50 flex-shrink-0">Company Name</div>
+          <div class="w-25 flex-shrink-0">Action</div>
+        </div>
+        {% for c_app in c_applications %}
+        <div class="d-flex align-items-center border p-2 mb-2">
+          <div class="w-25 flex-shrink-0">{{ loop.index }}</div>
+          <div class="w-50 flex-shrink-0">{{ c_app.c_name }}</div>
+          <div class="w-25 flex-shrink-0">
+            <form action="{{url_for('approve_company',c_id=c_app.c_id)}}" method="post" class="d-inline">
+              <button type="submit" class="btn btn-success btn-sm">Approve</button>
+            </form>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="tab-pane fade" id="companies">
+      <h5 class="mb-3">Registered Companies</h5>
+      <div class="border p-3 mb-4">
+        <div class="d-flex fw-bold border-bottom pb-2 mb-2">
+          <div class="w-25 flex-shrink-0">SL No.</div>
+          <div class="w-50 flex-shrink-0">Company Name</div>
+          <div class="w-25 flex-shrink-0">Actions</div>
+        </div>
+        {% for company in companies %}
+        <div class="d-flex align-items-center border p-2 mb-2">
+          <div class="w-25 flex-shrink-0">{{ loop.index }}</div>
+          <div class="w-50 flex-shrink-0">{{ company.c_name }}</div>
+          <div class="w-25 flex-shrink-0 d-flex gap-2">
+            <form action="{{ url_for('blacklist_company', c_id=company.c_id) }}" method="post" class="m-0">
+              <button type="submit" class="btn btn-danger btn-sm">Blacklist</button>
+            </form>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="tab-pane fade" id="students">
+      <h5 class="mb-3">Registered Students</h5>
+      <div class="border p-3 mb-4">
+        <div class="d-flex fw-bold border-bottom pb-2 mb-2">
+          <div class="w-25 flex-shrink-0">UID</div>
+          <div class="w-50 flex-shrink-0">Student Name</div>
+          <div class="w-25 flex-shrink-0">Actions</div>
+        </div>
+        {% for student in students %}
+        <div class="d-flex align-items-center border p-2 mb-2">
+          <div class="w-25 flex-shrink-0">{{ student.id }}</div>
+          <div class="w-50 flex-shrink-0">{{ student.name }}</div>
+          <div class="w-25 flex-shrink-0">
+            <form action="{{ url_for('blacklist_student', id=student.id) }}" method="post" class="m-0">
+              <button type="submit" class="btn btn-danger btn-sm">Blacklist</button>
+            </form>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="tab-pane fade" id="applications">
+      <h5 class="mb-3">Student Applications</h5>
+      <div class="border p-3 mb-4">
+        <div class="d-flex fw-bold border-bottom pb-2 mb-2">
+          <div class="flex-shrink-0" style="width:10%;">SL No.</div>
+          <div class="flex-shrink-0" style="width:25%;">Student Name</div>
+          <div class="flex-shrink-0" style="width:25%;">Company</div>
+          <div class="flex-shrink-0" style="width:20%;">Drive</div>
+          <div class="flex-shrink-0" style="width:20%;">Action</div>
+        </div>
+        {% for s_app in s_applications %}
+        <div class="d-flex align-items-center border p-2 mb-2">
+          <div class="flex-shrink-0" style="width:10%;">{{ loop.index }}</div>
+          <div class="flex-shrink-0" style="width:25%;">{{ s_app.user.name }}</div>
+          <div class="flex-shrink-0" style="width:25%;">{{ s_app.drive.company.c_name }}</div>
+          <div class="flex-shrink-0" style="width:20%;">{{ s_app.drive.dr_name }}</div>
+          <div class="flex-shrink-0" style="width:20%;">
+            <a href="{{ url_for('view_applications', app_id=s_app.a_id) }}" class="btn btn-primary btn-sm">View</a>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

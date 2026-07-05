@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <title>Document</title>
+</head>
+<body>
+    <div class="container mt-4">
+
+  <h2 class="mb-3">Search Result</h2>
+
+  <h5 class="mb-3">Companies</h5>
+
+  <div class="border p-3">
+    <div class="d-flex fw-bold border-bottom pb-2 mb-2">
+      <div class="w-25">Sl.no</div>
+      <div class="w-50">Company Name</div>
+      <div class="w-25">Action</div>
+    </div>
+
+    {% for company in companies %}
+    <div class="d-flex align-items-center border p-2 mb-2">
+      <div class="w-25">{{ loop.index }}</div>
+      <div class="w-50">{{ company.c_name }}</div>
+      <div class="w-25">
+        <form action="{{url_for('blacklist_company',c_id=company.c_id)}}" method="post">
+                <button type="submit" class="btn btn-danger btn-sm">blacklist</button>
+            </form>
+        </div>
+    </div>
+    {% endfor %}
+  </div>
+  <h5 class="mb-3">Students</h5>
+
+  <div class="border p-3">
+    <div class="d-flex fw-bold border-bottom pb-2 mb-2">
+      <div class="w-25">UID</div>
+      <div class="w-50">Student Name</div>
+      <div class="w-25">Action</div>
+    </div>
+
+    {% for student in students %}
+    <div class="d-flex align-items-center border p-2 mb-2">
+      <div class="w-25">{{student.id}}</div>
+      <div class="w-50">{{student.name}}</div>
+      <div class="w-25">
+        <form action="{{url_for('blacklist_student',id=student.id)}}" method="post">
+            <button type="submit" class="btn btn-danger btn-sm">blacklist</button>
+        </form>
+        </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+</body>
+</html>
